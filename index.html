@@ -26,6 +26,8 @@ main{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(330px,1fr);gap:1
 @media(max-width:650px){.slide{padding:12px 3px}.deck-nav button{padding:.3rem}.deck-player:fullscreen .promo-dock{width:min(280px,calc(100vw - 20px))}}
 h1,h2,h3{color:var(--heading)}.slide h2{color:#F5F7FA}.deck-player:focus-visible{outline-color:var(--accent)}
 .lab-heading{margin:18px 0 8px}.lab-heading h2{margin:0;font-size:1.45rem}.lab-heading p{margin:4px 0;color:var(--muted)}.data-dialog{width:min(680px,calc(100% - 28px));max-height:calc(100dvh - 28px);color:var(--ink);padding:18px}.data-dialog::backdrop{background:#10243A88}.data-dialog h2{margin:0 0 6px}.data-dialog textarea{display:block;width:100%;min-height:190px;resize:vertical;padding:9px;background:#F5F7FA;color:var(--ink);border:1px solid var(--violet);border-radius:8px;font:inherit;font-family:monospace}.data-dialog-actions{display:flex;justify-content:flex-end;gap:8px}.data-dialog .primary{background:#087F8C;color:white;border-color:#087F8C}.lab-feedback{color:#9A3412;font-weight:700}.data table td{white-space:nowrap}
+.stock-slide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}.stock-slide[hidden]{display:none}.stock-slide .slide-card h3{margin-bottom:8px}.stock-fields{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}.stock-fields caption{text-align:left;color:#CADBEA;margin-bottom:5px}.stock-fields td,.stock-fields th{padding:4px 5px;border-bottom:1px solid #64839F}.stock-fields th:last-child,.stock-fields td:last-child{text-align:right;white-space:nowrap}.stock-fields tbody tr:last-child{color:#FFE0A6}.stock-split{display:grid;grid-template-columns:32fr 7fr 13fr;margin:10px 0;border-radius:6px;overflow:hidden;gap:2px}.stock-split span{display:grid;place-items:center;min-height:35px;color:#10243A;font-weight:800}.stock-fit{background:#67D7E2}.stock-val{background:#FFE0A6}.stock-test{background:#DCE8F3}.stock-key{list-style:none;padding:0;margin:8px 0;display:grid;gap:5px}.stock-key i{display:inline-block;width:.8em;height:.8em;margin-right:.35em;border-radius:2px}.stock-slide .stock-note{font-size:.9rem;color:#CADBEA}
+@media(max-width:700px){.stock-slide{grid-template-columns:1fr}}
 </style>
 </head>
 <body><div class="shell">
@@ -40,7 +42,31 @@ h1,h2,h3{color:var(--heading)}.slide h2{color:#F5F7FA}.deck-player:focus-visible
 <div class="deck-nav"><span class="deck-progress"><span id="slideCount" role="status">Slide 1 / 11</span><progress id="slideProgress" aria-label="導讀進度" max="11" value="1"></progress></span><div>
 <button id="slidePrev" type="button">◀ 上一頁</button><button id="slideNext" type="button">下一頁 ▶</button><button id="slideFullscreen" type="button">⛶ 投影片全螢幕</button>
 </div></div>
-<article class="slide" aria-labelledby="slideTitle"><p class="slide-kicker" id="slideKicker"></p><h2 id="slideTitle"></h2><p class="slide-lead" id="slideLead"></p><figure class="slide-figure" id="slideFigure"></figure><div class="slide-items" id="slideItems"></div><p class="slide-ref" id="slideRef"></p><button class="slide-action" id="slideAction" type="button" hidden></button> <button id="copyStockCsv" type="button" hidden>複製 52 筆台股 CSV</button> <span id="stockCopyStatus" role="status"></span></article>
+<article class="slide" aria-labelledby="slideTitle"><p class="slide-kicker" id="slideKicker"></p><h2 id="slideTitle"></h2><p class="slide-lead" id="slideLead"></p><figure class="slide-figure" id="slideFigure"></figure><div class="slide-items" id="slideItems"></div>
+<div class="stock-slide" id="stockSlide" hidden>
+<section class="slide-card"><h3>第 1 筆資料｜四個因子與一個目標</h3>
+<table class="stock-fields">
+<thead><tr><th scope="col">角色</th><th scope="col">欄位</th><th scope="col">數值</th></tr></thead>
+<tbody>
+<tr><td>X₁</td><td>當週收盤價</td><td>27,626.48 點</td></tr>
+<tr><td>X₂</td><td>當週成交量</td><td>21,472,100</td></tr>
+<tr><td>X₃</td><td>美元兌新台幣</td><td>31.31</td></tr>
+<tr><td>X₄</td><td>費半指數</td><td>7,025.15 點</td></tr>
+<tr><td><strong>Y</strong></td><td>下一週實際收盤價</td><td><strong>27,980.89 點</strong></td></tr>
+</tbody></table>
+<p class="stock-note">當週已知的四欄放前面，下一週實際收盤價放在同一列最後一欄。</p>
+</section>
+<section class="slide-card"><h3>52 筆資料怎麼切？</h3>
+<p class="stock-note">資料順序從左到右，由舊到新。</p>
+<div class="stock-split" role="img" aria-label="52 筆依時間依序切為 32 筆訓練、7 筆驗證、13 筆測試"><span class="stock-fit">32</span><span class="stock-val">7</span><span class="stock-test">13</span></div>
+<ul class="stock-key">
+<li><i class="stock-fit" aria-hidden="true"></i><strong>訓練</strong>　第 1–32 筆，讓模型學習</li>
+<li><i class="stock-val" aria-hidden="true"></i><strong>驗證</strong>　第 33–39 筆，挑迴歸設定與神經網路權重</li>
+<li><i class="stock-test" aria-hidden="true"></i><strong>測試</strong>　第 40–52 筆，比較兩種模型的 RMSE</li>
+</ul>
+<p class="stock-note">迴歸選定設定後，會用前 39 筆重新擬合。最後 13 筆只拿來評分。</p>
+</section></div>
+<p class="slide-ref" id="slideRef"></p><button class="slide-action" id="slideAction" type="button" hidden></button> <button id="copyStockCsv" type="button" hidden>複製 52 筆台股 CSV</button> <span id="stockCopyStatus" role="status"></span></article>
 </section></details>
 <section id="lab" aria-labelledby="labTitle">
 <div class="lab-heading"><h2 id="labTitle">AI 預測實驗室</h2><p>從教學案例開始，或貼上自己的資料來比較模型。</p></div>
@@ -276,12 +302,8 @@ const slides = [
     kicker:'加碼實戰 · 台股大盤週線',
     title:'我們餵給 AI 哪四個因子？',
     lead:'用 52 筆週資料，從本週已知的資訊估算下一週收盤價。',
-    cards:[
-      ['整理週資料','依講座資料說明，Python 的 yfinance 可從 Yahoo Finance 取得台股大盤、美元兌新台幣及費半行情。用週五作為週期標籤，取該週最後可用收盤，成交量按週加總。跨市場因子須對齊到預測當時已公布的行情。'],
-      ['首週範例｜四個 X、一個 Y','當週收盤 27,626.48 點、成交量 21,472,100、美元兌新台幣 31.31、費半 7,025.15 點。下一週實際收盤 27,980.89 點，放在同一列最後一欄作為 Y。'],
-      ['照時間切分｜39 筆訓練與驗證、13 筆測試','前 39 筆用於訓練及驗證，最後 13 筆用於比較迴歸與神經網路的測試 RMSE。觀察哪一段猜得準，再區分價格誤差與漲跌方向。']
-    ],
-    ref:'資料使用講座提供的 52 筆表格。雙書對照：《StatQuest》第 4、12 章｜《現代 AI 全景聖經》§§5.1.1、8.1.2',
+    cards:[],
+    ref:'資料使用講座提供的週線表格。依資料說明，以週五為週期標籤，收盤取該週最後可用行情、成交量按週加總。跨市場欄位須對齊當時已公布的資料。雙書對照：《StatQuest》第 4、12 章｜《現代 AI 全景聖經》§§5.1.1、8.1.2',
     action:{csv:true,collapse:true,label:'載入台股資料，進入互動實驗室'}
   }
 ];
@@ -1023,6 +1045,7 @@ function renderSlide(){
   $('slideAction').hidden=!slide.action;
   put('slideAction',slide.action?.label||'');
   $('copyStockCsv').hidden=!slide.action?.csv;
+  $('stockSlide').hidden=!slide.action?.csv;
   put('stockCopyStatus','');
   const cards=slide.cards.map(([title,description])=>{
     const card=document.createElement('section');
