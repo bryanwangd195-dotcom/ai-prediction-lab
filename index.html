@@ -32,6 +32,7 @@ h1,h2,h3{color:var(--heading)}.slide h2{color:#F5F7FA}.deck-player:focus-visible
 .cabbage-slide{display:grid;grid-template-columns:minmax(0,2fr) minmax(215px,1fr);gap:10px}.cabbage-illustration{display:block;width:100%;height:auto;max-height:135px;object-fit:cover;border-radius:7px;margin-bottom:7px}.cabbage-info h3{margin:0 0 5px}.cabbage-info p+p{margin-top:5px}@media(max-width:850px){.cabbage-slide{grid-template-columns:minmax(0,1fr)}.cabbage-illustration{max-width:300px;max-height:none}}
 .stock-slide{grid-template-columns:minmax(0,2fr) minmax(215px,1fr);gap:10px}.stock-fields thead{background:#10243A;color:#E4EDF6}.stock-fields tbody th,.stock-fields td:nth-child(3){color:#A9E5EE}.stock-fields tbody tr:last-child{background:#263A4B}.stock-fields tbody tr:last-child :is(th,td:nth-child(3)){color:#FFE0A6}.stock-fields :is(th,td){text-align:left;white-space:normal}.stock-slide .stock-note{margin-top:7px}.stock-preview{display:block;width:100%;max-height:100px;margin-bottom:8px;border-radius:7px;background:#10243A}.stock-info .stock-key{gap:3px;margin:6px 0;font-size:.88rem}.stock-info .stock-split{margin:6px 0}.stock-info .stock-split span{min-height:24px}@media(max-width:850px){.stock-slide{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.stock-fields{font-size:.84rem}.stock-fields :is(td,th){padding:4px;overflow-wrap:anywhere}}
 @media(max-width:560px){.stock-fields{table-layout:fixed}.stock-fields th:first-child{width:13%}.stock-fields th:nth-child(2){width:24%}.stock-fields th:nth-child(3){width:22%}.stock-fields :is(th,td):last-child{white-space:normal}.stock-slide .slide-card{min-width:0}.stock-info .stock-key li{overflow-wrap:anywhere}}
+.slide-card .slide-book{margin-top:9px;padding-top:8px;border-top:1px solid #64839F;color:#E4EDF6;font-size:clamp(.88rem,1.25vw,1.07rem)}.slide-book strong{display:block;margin-bottom:3px;color:#A9E5EE}
 </style>
 </head>
 <body><div class="shell">
@@ -520,11 +521,20 @@ const slides = [
     title:'百聞不如一見，換你來考考 AI！',
     lead:'收起投影片，讓聊天室出題，再用同一張互動黑板比較模型。',
     cards:[
-      ['第一關｜直線測試','用房屋總價看迴歸如何立刻算出最佳趨勢，加入離群值，觀察直線怎麼被拉動。'],
-      ['第二關｜波浪挑戰','切到氣溫起伏，先看直線哪裡猜不準，再訓練神經網路，比較兩者的曲線和 RMSE。'],
-      ['第三關｜現場出題','請觀眾在聊天室出題，在圖上新增或拖動資料點，觀察神經網路怎麼重新貼合。']
+      ['第一關｜房屋總價','看迴歸如何畫出趨勢，再加一筆離群資料，觀察直線怎麼被拉動。',{
+        ref:'第 5 章 §5.1.1 · 程式 5-1 與實價登錄練習',
+        data:'從 California Housing 與台灣實價登錄練習延伸。16 筆模擬資料，每點是一間房，用室內坪數估算總價。'
+      }],
+      ['第二關｜氣溫起伏','先看直線哪裡猜不準，再訓練神經網路，比較兩條預測線和 RMSE。',{
+        ref:'第 8 章 §8.1.4 · 程式 8-4、圖 8-4（p.8-11）',
+        data:'沿用書中的 sin(2x) + 0.3x，加入少量波動並取 49 點，模擬週期起伏加上長期上升趨勢。'
+      }],
+      ['第三關｜廣告投入與現場出題','先比較哪個模型能跟上鐘形，再請觀眾出題，加點或拖曳，看曲線怎麼改變。',{
+        ref:'第 5 章 §5.1.1 廣告營收應用 · 第 8 章 §8.1.2 非線性',
+        data:'把兩節的概念做成 23 筆模擬廣告資料，投入較少或較多時成效較低，中段最高。'
+      }]
     ],
-    ref:'畫布旁可調整模型結構，頁尾可同步對照 sklearn 與 PyTorch。',
+    ref:'三組資料都是《現代 AI 全景聖經》範例或章節概念的教學改編。畫布旁可調整模型，頁尾可對照 sklearn 與 PyTorch。',
     action:{key:'housing',collapse:true,label:'🚀 收合投影片，進入全版互動黑板實驗室'}
   },
   {
@@ -1288,7 +1298,7 @@ function renderSlide(){
   $('cabbageSlide').hidden=slide.theme!=='cabbage';
   $('deckPlayer').classList.toggle('cabbage-theme',slide.theme==='cabbage');
   put('slideCopyStatus','');
-  const cards=slide.cards.map(([title,description])=>{
+  const cards=slide.cards.map(([title,description,book])=>{
     const card=document.createElement('section');
     const heading=document.createElement('h3');
     const paragraph=document.createElement('p');
@@ -1296,6 +1306,13 @@ function renderSlide(){
     heading.textContent=title;
     paragraph.textContent=description;
     card.append(heading,paragraph);
+    if(book){
+      const note=document.createElement('p'), reference=document.createElement('strong');
+      note.className='slide-book';
+      reference.textContent=book.ref;
+      note.append(reference,book.data);
+      card.append(note);
+    }
     return card;
   });
   $('slideItems').replaceChildren(...cards);
