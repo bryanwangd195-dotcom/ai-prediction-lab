@@ -37,10 +37,10 @@ h1,h2,h3{color:var(--heading)}.slide h2{color:#F5F7FA}.deck-player:focus-visible
 <details class="panel deck" id="deck" open>
 <summary><span class="when-open">收合導讀投影片</span><span class="when-closed">展開導讀投影片</span></summary>
 <section class="deck-player" id="deckPlayer" aria-label="黑板投影片播放器" tabindex="-1">
-<div class="deck-nav"><span class="deck-progress"><span id="slideCount" role="status">Slide 1 / 10</span><progress id="slideProgress" aria-label="導讀進度" max="10" value="1"></progress></span><div>
+<div class="deck-nav"><span class="deck-progress"><span id="slideCount" role="status">Slide 1 / 11</span><progress id="slideProgress" aria-label="導讀進度" max="11" value="1"></progress></span><div>
 <button id="slidePrev" type="button">◀ 上一頁</button><button id="slideNext" type="button">下一頁 ▶</button><button id="slideFullscreen" type="button">⛶ 投影片全螢幕</button>
 </div></div>
-<article class="slide" aria-labelledby="slideTitle"><p class="slide-kicker" id="slideKicker"></p><h2 id="slideTitle"></h2><p class="slide-lead" id="slideLead"></p><figure class="slide-figure" id="slideFigure"></figure><div class="slide-items" id="slideItems"></div><p class="slide-ref" id="slideRef"></p><button class="slide-action" id="slideAction" type="button" hidden></button></article>
+<article class="slide" aria-labelledby="slideTitle"><p class="slide-kicker" id="slideKicker"></p><h2 id="slideTitle"></h2><p class="slide-lead" id="slideLead"></p><figure class="slide-figure" id="slideFigure"></figure><div class="slide-items" id="slideItems"></div><p class="slide-ref" id="slideRef"></p><button class="slide-action" id="slideAction" type="button" hidden></button> <button id="copyStockCsv" type="button" hidden>複製 52 筆台股 CSV</button> <span id="stockCopyStatus" role="status"></span></article>
 </section></details>
 <section id="lab" aria-labelledby="labTitle">
 <div class="lab-heading"><h2 id="labTitle">AI 預測實驗室</h2><p>從教學案例開始，或貼上自己的資料來比較模型。</p></div>
@@ -105,6 +105,59 @@ h1,h2,h3{color:var(--heading)}.slide h2{color:#F5F7FA}.deck-player:focus-visible
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
+const stockSlideCsv = `當週收盤價,當週成交量,美元兌新台幣,費半指數,下一週收盤價(Y)
+27626.48,21472100,31.31,7025.15,27980.89
+27980.89,19169900,31.36,7294.84,28198.02
+28198.02,22790600,31.18,7033.57,27696.35
+27696.35,25224300,31.51,7067.87,28556.02
+28556.02,18710300,31.57,7207.64,29349.81
+29349.81,21211100,31.3,7367.47,30288.96
+30288.96,36294900,31.54,7638.78,31408.7
+31408.7,32346800,31.56,7927.41,31961.51
+31961.51,38986300,31.58,7957.93,32063.75
+32063.75,37334100,31.36,7998.47,31782.92
+31782.92,29019600,31.65,8048.62,33605.71
+33605.71,14617200,31.42,8137.86,33605.71
+33605.71,0,31.58,8260.42,35414.49
+35414.49,30466700,31.25,8098.37,33599.54
+33599.54,35768700,31.91,7514.74,33400.32
+33400.32,33220000,31.9,7646.64,33543.88
+33543.88,34362300,31.8,7670.61,33112.59
+33112.59,25338600,31.93,7457.67,32572.43
+32572.43,20936700,31.94,7833.39,35417.83
+35417.83,23485300,31.73,8889.83,36804.34
+36804.34,33303500,31.56,9555.88,38932.4
+38932.4,33237900,31.53,10513.66,38926.63
+38926.63,21513600,31.57,10595.34,41603.94
+41603.94,35453300,31.39,11775.5,41172.36
+41172.36,39350900,31.56,11588.46,42267.97
+42267.97,33326000,31.55,12202.54,44732.94
+44732.94,53831000,31.42,12829.38,45070.94
+45070.94,51701200,31.5,12220.76,44169.04
+44169.04,35078000,31.58,13371.47,46465.2
+46465.2,29530100,31.64,14341.78,44571.76
+44571.76,42431200,31.86,13203.57,46780.62
+46780.62,34418600,31.93,12626.22,45354.61
+45354.61,25844500,32.1,12967.16,42671.27
+42671.27,29798400,32.26,11673.89,43654.84
+43654.84,25328100,32.3,11818.88,43119.75
+43119.75,25842900,32.4,11311.08,44225.91
+44225.91,24726700,32.21,12356.79,45811.01
+45811.01,26157800,32.12,12417.05,45224.29
+45224.29,21915600,31.84,11740.37,46331.45
+46331.45,21373700,31.66,11469.66,46551.13
+46551.13,25654700,31.7,11735.26,46184.85
+46184.85,21312400,31.64,11824,47180.75
+47180.75,19998500,31.85,11921.69,48024.6
+48024.6,18807600,31.81,12668.93,48475.74
+48475.74,18808800,31.89,13136.67,49313.44
+49313.44,19128900,31.93,12572.42,47111.26
+47111.26,24969100,32.33,11137.29,46041.43
+46041.43,16602100,32.6,10779.46,45211.83
+45211.83,15809800,32.57,10688.8,39701.64
+39701.64,22271900,33.11,9390.25,43675.12
+43675.12,22517400,32.94,10146.32,36033.29
+36033.29,23347400,33.03,8408.59,39308.08`;
 const slides = [
   {
     kicker:'開場 · 雙書聯動導讀',
@@ -218,6 +271,18 @@ const slides = [
     ],
     ref:'畫布旁可調整模型結構，頁尾可同步對照 sklearn 與 PyTorch。',
     action:{key:'housing',collapse:true,label:'🚀 收合投影片，進入全版互動黑板實驗室'}
+  },
+  {
+    kicker:'加碼實戰 · 台股大盤週線',
+    title:'我們餵給 AI 哪四個因子？',
+    lead:'用 52 筆週資料，從本週已知的資訊估算下一週收盤價。',
+    cards:[
+      ['整理週資料','依講座資料說明，Python 的 yfinance 可從 Yahoo Finance 取得台股大盤、美元兌新台幣及費半行情。用週五作為週期標籤，取該週最後可用收盤，成交量按週加總。跨市場因子須對齊到預測當時已公布的行情。'],
+      ['首週範例｜四個 X、一個 Y','當週收盤 27,626.48 點、成交量 21,472,100、美元兌新台幣 31.31、費半 7,025.15 點。下一週實際收盤 27,980.89 點，放在同一列最後一欄作為 Y。'],
+      ['照時間切分｜39 筆訓練與驗證、13 筆測試','前 39 筆用於訓練及驗證，最後 13 筆用於比較迴歸與神經網路的測試 RMSE。觀察哪一段猜得準，再區分價格誤差與漲跌方向。']
+    ],
+    ref:'資料使用講座提供的 52 筆表格。雙書對照：《StatQuest》第 4、12 章｜《現代 AI 全景聖經》§§5.1.1、8.1.2',
+    action:{csv:true,collapse:true,label:'載入台股資料，進入互動實驗室'}
   }
 ];
 const slideFigures={
@@ -570,8 +635,7 @@ function highlightPython(code,source){
   fragment.append(source.slice(position));
   code.replaceChildren(fragment);
 }
-async function copyPython(code,button,status){
-  const source=code.textContent;
+async function copyText(source,button){
   try{
     if(!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
     await navigator.clipboard.writeText(source);
@@ -579,21 +643,25 @@ async function copyPython(code,button,status){
     const field=document.createElement('textarea');
     field.value=source;
     field.style.cssText='position:fixed;left:-9999px;top:0';
-    document.body.append(field);
+    (document.fullscreenElement||document.body).append(field);
     field.select();
     let copied=false;
     try{copied=document.execCommand('copy');}
     catch{copied=false;}
     finally{field.remove();button.focus();}
-    if(!copied){
+    return copied;
+  }
+  return true;
+}
+async function copyPython(code,button,status){
+  if(!await copyText(code.textContent,button)){
       const selection=window.getSelection();
       const range=document.createRange();
       range.selectNodeContents(code);
       selection.removeAllRanges();
       selection.addRange(range);
       status.textContent='已選取程式碼，請按 Ctrl+C 或 ⌘C。';
-      return;
-    }
+    return;
   }
   status.textContent='已複製 Python。';
 }
@@ -954,6 +1022,8 @@ function renderSlide(){
   $('slideNext').disabled=slideIndex===slides.length-1;
   $('slideAction').hidden=!slide.action;
   put('slideAction',slide.action?.label||'');
+  $('copyStockCsv').hidden=!slide.action?.csv;
+  put('stockCopyStatus','');
   const cards=slide.cards.map(([title,description])=>{
     const card=document.createElement('section');
     const heading=document.createElement('h3');
@@ -1007,11 +1077,22 @@ $('slideAction').onclick=async()=>{
   if(!action) return;
   if(document.fullscreenElement===deckPlayer) await document.exitFullscreen();
   if(action.collapse) deck.open=false;
-  load(action.key);
-  if(action.fit) $('fit').click();
-  const button=$('lab').querySelector('[data-set="'+action.key+'"]');
+  let button;
+  if(action.csv){
+    $('csvInput').value=stockSlideCsv;
+    readCustomData();
+    button=$('myData');
+  }else{
+    load(action.key);
+    if(action.fit) $('fit').click();
+    button=$('lab').querySelector('[data-set="'+action.key+'"]');
+  }
   button.focus({preventScroll:true});
   $('lab').scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth',block:'start'});
+};
+$('copyStockCsv').onclick=async()=>{
+  if(await copyText(stockSlideCsv,$('copyStockCsv'))) put('stockCopyStatus','已複製完整 CSV，可貼到「我的資料」。');
+  else put('stockCopyStatus','瀏覽器無法複製，請按「載入台股資料」直接開啟。');
 };
 document.addEventListener('fullscreenchange',()=>{
   put('fullscreen',document.fullscreenElement?'離開全螢幕':'全螢幕');
