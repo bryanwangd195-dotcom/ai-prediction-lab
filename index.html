@@ -30,6 +30,8 @@ h1,h2,h3{color:var(--heading)}.slide h2{color:#F5F7FA}.deck-player:focus-visible
 @media(max-width:700px){.stock-slide{grid-template-columns:1fr}}
 .cabbage-slide{margin-top:10px}.cabbage-slide[hidden]{display:none}.cabbage-theme{background-color:#102D27;background-image:radial-gradient(#7CDBA810 .65px,transparent .85px)}.cabbage-theme .slide-kicker,.cabbage-theme .deck-progress{color:#80E4AE}.cabbage-theme .deck-progress progress{accent-color:#80E4AE}.cabbage-slide .slide-card{background:#12372E;border-color:#4D9272}.cabbage-slide h3,.cabbage-slide a{color:#80E4AE}.cabbage-table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}.cabbage-table :is(td,th){padding:6px 8px;border-bottom:1px solid #3C6858}.cabbage-table thead{background:#0F2A24;color:#E4F5EB}.cabbage-table tbody th{color:#80E4AE}.cabbage-table td:nth-child(3){color:#B9F3D1}.cabbage-table tbody tr:last-child{background:#27382A}.cabbage-table tbody tr:last-child :is(th,td:nth-child(3)){color:#FFE0A6}.cabbage-slide .cabbage-note{margin-top:7px;font-size:.91rem;color:#D0E9DC}@media(max-width:560px){.cabbage-table :is(td,th){padding:4px 4px;overflow-wrap:anywhere}.cabbage-table{font-size:.84rem}}
 .cabbage-slide{display:grid;grid-template-columns:minmax(0,2fr) minmax(215px,1fr);gap:10px}.cabbage-illustration{display:block;width:100%;height:auto;max-height:135px;object-fit:cover;border-radius:7px;margin-bottom:7px}.cabbage-info h3{margin:0 0 5px}.cabbage-info p+p{margin-top:5px}@media(max-width:850px){.cabbage-slide{grid-template-columns:minmax(0,1fr)}.cabbage-illustration{max-width:300px;max-height:none}}
+.stock-slide{grid-template-columns:minmax(0,2fr) minmax(215px,1fr);gap:10px}.stock-fields thead{background:#10243A;color:#E4EDF6}.stock-fields tbody th,.stock-fields td:nth-child(3){color:#A9E5EE}.stock-fields tbody tr:last-child{background:#263A4B}.stock-fields tbody tr:last-child :is(th,td:nth-child(3)){color:#FFE0A6}.stock-fields :is(th,td){text-align:left;white-space:normal}.stock-slide .stock-note{margin-top:7px}.stock-preview{display:block;width:100%;max-height:100px;margin-bottom:8px;border-radius:7px;background:#10243A}.stock-info .stock-key{gap:3px;margin:6px 0;font-size:.88rem}.stock-info .stock-split{margin:6px 0}.stock-info .stock-split span{min-height:24px}@media(max-width:850px){.stock-slide{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.stock-fields{font-size:.84rem}.stock-fields :is(td,th){padding:4px;overflow-wrap:anywhere}}
+@media(max-width:560px){.stock-fields{table-layout:fixed}.stock-fields th:first-child{width:13%}.stock-fields th:nth-child(2){width:24%}.stock-fields th:nth-child(3){width:22%}.stock-fields :is(th,td):last-child{white-space:normal}.stock-slide .slide-card{min-width:0}.stock-info .stock-key li{overflow-wrap:anywhere}}
 </style>
 </head>
 <body><div class="shell">
@@ -46,20 +48,26 @@ h1,h2,h3{color:var(--heading)}.slide h2{color:#F5F7FA}.deck-player:focus-visible
 </div></div>
 <article class="slide" aria-labelledby="slideTitle"><p class="slide-kicker" id="slideKicker"></p><h2 id="slideTitle"></h2><p class="slide-lead" id="slideLead"></p><figure class="slide-figure" id="slideFigure"></figure><div class="slide-items" id="slideItems"></div>
 <div class="stock-slide" id="stockSlide" hidden>
-<section class="slide-card"><h3>第 1 筆資料｜四個因子與一個目標</h3>
-<table class="stock-fields">
-<thead><tr><th scope="col">角色</th><th scope="col">欄位</th><th scope="col">數值</th></tr></thead>
+<section class="slide-card"><h3>輸入特徵（X）與預測目標（Y）</h3>
+<table class="stock-fields" aria-label="台股週線第一筆資料的欄位與示例">
+<thead><tr><th scope="col">角色</th><th scope="col">欄位</th><th scope="col">示例值</th><th scope="col">為什麼放進模型？</th></tr></thead>
 <tbody>
-<tr><td>X₁</td><td>當週收盤價</td><td>27,626.48 點</td></tr>
-<tr><td>X₂</td><td>當週成交量</td><td>21,472,100</td></tr>
-<tr><td>X₃</td><td>美元兌新台幣</td><td>31.31</td></tr>
-<tr><td>X₄</td><td>費半指數</td><td>7,025.15 點</td></tr>
-<tr><td><strong>Y</strong></td><td>下一週實際收盤價</td><td><strong>27,980.89 點</strong></td></tr>
+<tr><th scope="row">X₁</th><td>當週收盤價</td><td>27,626.48 點</td><td>價格水準：用本週收盤當作預測起點。</td></tr>
+<tr><th scope="row">X₂</th><td>當週成交量</td><td>21,472,100</td><td>交易活躍度：觀察量能與價格變化的關聯。</td></tr>
+<tr><th scope="row">X₃</th><td>美元兌新台幣</td><td>31.31</td><td>匯率環境：觀察匯率變動與台股的關聯。</td></tr>
+<tr><th scope="row">X₄</th><td>費半指數</td><td>7,025.15 點</td><td>國際行情：提供美國半導體類股的市場線索。</td></tr>
+<tr><th scope="row">Y</th><td>下一週實際收盤價</td><td><strong>27,980.89 點</strong></td><td>目標：下一週台灣加權指數的實際收盤點位。</td></tr>
 </tbody></table>
-<p class="stock-note">當週已知的四欄放前面，下一週實際收盤價放在同一列最後一欄。</p>
+<p class="stock-note">表中是第 1 筆資料。當週已知的四欄放前面，下一週實際收盤放在同一列最後一欄。</p>
 </section>
-<section class="slide-card"><h3>52 筆資料怎麼切？</h3>
-<p class="stock-note">資料順序從左到右，由舊到新。</p>
+<section class="slide-card stock-info">
+<svg class="stock-preview" viewBox="0 0 420 93" role="img" aria-label="52 筆當週收盤價走勢，虛線右側為末段測試資料">
+<path d="M12 78H408" fill="none" stroke="#64839F"/>
+<path d="M310.9 7V83" fill="none" stroke="#CADBEA" stroke-dasharray="4 4"/>
+<path d="M12.0 78.0 L19.8 77.0 L27.5 76.3 L35.3 77.8 L43.1 75.3 L50.8 72.9 L58.6 70.1 L66.4 66.8 L74.1 65.2 L81.9 64.9 L89.6 65.7 L97.4 60.4 L105.2 60.4 L112.9 55.0 L120.7 60.4 L128.5 61.0 L136.2 60.5 L144.0 61.8 L151.8 63.4 L159.5 55.0 L167.3 50.9 L175.1 44.6 L182.8 44.7 L190.6 36.8 L198.4 38.0 L206.1 34.8 L213.9 27.5 L221.6 26.5 L229.4 29.2 L237.2 22.4 L244.9 28.0 L252.7 21.5 L260.5 25.7 L268.2 33.6 L276.0 30.7 L283.8 32.3 L291.5 29.0 L299.3 24.3 L307.1 26.1 L314.8 22.8 L322.6 22.2 L330.4 23.2 L338.1 20.3 L345.9 17.8 L353.6 16.5 L361.4 14.0 L369.2 20.5 L376.9 23.7 L384.7 26.1 L392.5 42.4 L400.2 30.6 L408.0 53.2" fill="none" stroke="#67D7E2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<h3>資料集怎麼整理？</h3>
+<p class="stock-note">講座使用 Yahoo Finance 歷史行情整理成 52 筆週資料。以週五為週期標籤，收盤取該週最後可用行情，成交量按週加總。跨市場欄位需對齊預測當時已公布的資料。</p>
 <div class="stock-split" role="img" aria-label="52 筆依時間依序切為 32 筆訓練、7 筆驗證、13 筆測試"><span class="stock-fit">32</span><span class="stock-val">7</span><span class="stock-test">13</span></div>
 <ul class="stock-key">
 <li><i class="stock-fit" aria-hidden="true"></i><strong>訓練</strong>　第 1–32 筆，讓模型學習</li>
@@ -524,7 +532,7 @@ const slides = [
     title:'台股大盤週線預測：我們餵給 AI 什麼真實資料？',
     lead:'透過 Python 串接 Yahoo Finance 歷史金融資料庫，自動擷取並整理過去一年（52 週）台灣加權指數真實收盤紀錄。',
     cards:[],
-    ref:'資料使用講座提供的週線表格。依資料說明，以週五為週期標籤，收盤取該週最後可用行情、成交量按週加總。跨市場欄位須對齊當時已公布的資料。雙書對照：《StatQuest》第 4、12 章｜《現代 AI 全景聖經》§§5.1.1、8.1.2',
+    ref:'雙書對照：《StatQuest》第 4、12 章｜《現代 AI 全景聖經》§§5.1.1、8.1.2',
     action:{csv:'stock',copyLabel:'複製 52 筆台股 CSV',collapse:true,label:'載入台股資料，進入互動實驗室'}
   },
   {
