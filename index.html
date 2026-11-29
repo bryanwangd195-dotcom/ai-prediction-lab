@@ -33,6 +33,7 @@ h1,h2,h3{color:var(--heading)}.slide h2{color:#F5F7FA}.deck-player:focus-visible
 .stock-slide{grid-template-columns:minmax(0,2fr) minmax(215px,1fr);gap:10px}.stock-fields thead{background:#10243A;color:#E4EDF6}.stock-fields tbody th,.stock-fields td:nth-child(3){color:#A9E5EE}.stock-fields tbody tr:last-child{background:#263A4B}.stock-fields tbody tr:last-child :is(th,td:nth-child(3)){color:#FFE0A6}.stock-fields :is(th,td){text-align:left;white-space:normal}.stock-slide .stock-note{margin-top:7px}.stock-preview{display:block;width:100%;max-height:100px;margin-bottom:8px;border-radius:7px;background:#10243A}.stock-info .stock-key{gap:3px;margin:6px 0;font-size:.88rem}.stock-info .stock-split{margin:6px 0}.stock-info .stock-split span{min-height:24px}@media(max-width:850px){.stock-slide{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.stock-fields{font-size:.84rem}.stock-fields :is(td,th){padding:4px;overflow-wrap:anywhere}}
 @media(max-width:560px){.stock-fields{table-layout:fixed}.stock-fields th:first-child{width:13%}.stock-fields th:nth-child(2){width:24%}.stock-fields th:nth-child(3){width:22%}.stock-fields :is(th,td):last-child{white-space:normal}.stock-slide .slide-card{min-width:0}.stock-info .stock-key li{overflow-wrap:anywhere}}
 .slide-card .slide-book{margin-top:9px;padding-top:8px;border-top:1px solid #64839F;color:#E4EDF6;font-size:clamp(.88rem,1.25vw,1.07rem)}.slide-book strong{display:block;margin-bottom:3px;color:#A9E5EE}
+.slide-items:has(.challenge-card){gap:14px}.challenge-card{--challenge:#85CCFF;--challenge-bg:#142F48;display:flex;flex-direction:column;border:1px solid #64839F;border-top:4px solid var(--challenge);background:var(--challenge-bg);border-radius:12px;padding:12px}.challenge-card[data-kind=bell]{--challenge:#FFBF82;--challenge-bg:#392C2D}.challenge-card[data-kind=wave]{--challenge:#80E4C1;--challenge-bg:#153535}.challenge-card:nth-child(n){border-top-color:var(--challenge)}.challenge-card h3,.challenge-card .slide-book strong{color:var(--challenge)}.challenge-card .slide-book{margin-top:auto;padding-top:8px}.challenge-card>p:not(.slide-book){margin-bottom:8px}.challenge-shape{margin:0 0 8px}.challenge-shape svg{display:block;width:100%;height:74px;color:var(--challenge)}.challenge-shape figcaption{color:var(--challenge);font-size:.88rem;font-weight:800}
 </style>
 </head>
 <body><div class="shell">
@@ -523,15 +524,18 @@ const slides = [
     cards:[
       ['第一關｜房屋總價','看迴歸如何畫出趨勢，再加一筆離群資料，觀察直線怎麼被拉動。',{
         ref:'第 5 章 §5.1.1 · 程式 5-1 與實價登錄練習',
-        data:'從 California Housing 與台灣實價登錄練習延伸。16 筆模擬資料，每點是一間房，用室內坪數估算總價。'
+        data:'從 California Housing 與台灣實價登錄練習延伸。16 筆模擬資料，每點是一間房，用室內坪數估算總價。',
+        key:'housing',shape:'接近直線 · 坪數越大，總價通常越高'
       }],
-      ['第二關｜氣溫起伏','先看直線哪裡猜不準，再訓練神經網路，比較兩條預測線和 RMSE。',{
-        ref:'第 8 章 §8.1.4 · 程式 8-4、圖 8-4（p.8-11）',
-        data:'沿用書中的 sin(2x) + 0.3x，加入少量波動並取 49 點，模擬週期起伏加上長期上升趨勢。'
-      }],
-      ['第三關｜廣告投入與現場出題','先比較哪個模型能跟上鐘形，再請觀眾出題，加點或拖曳，看曲線怎麼改變。',{
+      ['第二關｜廣告投入','先比較哪個模型能跟上鐘形，再請觀眾出題，加點或拖曳，看曲線怎麼改變。',{
         ref:'第 5 章 §5.1.1 廣告營收應用 · 第 8 章 §8.1.2 非線性',
-        data:'把兩節的概念做成 23 筆模擬廣告資料，投入較少或較多時成效較低，中段最高。'
+        data:'把兩節的概念做成 23 筆模擬廣告資料，投入較少或較多時成效較低，中段最高。',
+        key:'bell',shape:'倒 U 型 · 中段投入成效最高'
+      }],
+      ['第三關｜氣溫起伏','先看直線哪裡猜不準，再訓練神經網路，比較兩條預測線和 RMSE。',{
+        ref:'第 8 章 §8.1.4 · 程式 8-4、圖 8-4（p.8-11）',
+        data:'沿用書中的 sin(2x) + 0.3x，加入少量波動並取 49 點，模擬週期起伏加上長期上升趨勢。',
+        key:'wave',shape:'週期波浪 · 短期起伏疊上長期趨勢'
       }]
     ],
     ref:'三組資料都是《現代 AI 全景聖經》範例或章節概念的教學改編。畫布旁可調整模型，頁尾可對照 sklearn 與 PyTorch。',
@@ -1279,6 +1283,21 @@ promoHandle.addEventListener('keydown',event=>{
 window.addEventListener('resize',keepPromoVisible);
 const deck=$('deck'), deckPlayer=$('deckPlayer');
 let slideIndex=0;
+function challengeFigure(key,summary){
+  const data=sets[key],figure=document.createElement('figure');
+  figure.className='challenge-shape';
+  const svg=svgElement('svg',{viewBox:'0 0 240 74',preserveAspectRatio:'none','aria-hidden':'true'});
+  svg.append(svgElement('path',{d:'M 8 7 V 66 H 232',fill:'none',stroke:'#64839F','stroke-width':1}));
+  const coordinates=Array.from({length:81},(_,i)=>{
+    const x=data.x[0]+(data.x[1]-data.x[0])*i/80;
+    return [13+214*i/80,62-53*(data.f(x)-data.y[0])/(data.y[1]-data.y[0])].map(value=>value.toFixed(1)).join(' ');
+  });
+  svg.append(svgElement('path',{d:'M '+coordinates.join(' L '),fill:'none',stroke:'currentColor','stroke-width':3,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'}));
+  const caption=document.createElement('figcaption');
+  caption.textContent=summary;
+  figure.append(svg,caption);
+  return figure;
+}
 function renderSlide(){
   const slide=slides[slideIndex];
   put('slideKicker',slide.kicker);
@@ -1307,6 +1326,9 @@ function renderSlide(){
     paragraph.textContent=description;
     card.append(heading,paragraph);
     if(book){
+      card.classList.add('challenge-card');
+      card.dataset.kind=book.key;
+      paragraph.before(challengeFigure(book.key,book.shape));
       const note=document.createElement('p'), reference=document.createElement('strong');
       note.className='slide-book';
       reference.textContent=book.ref;
