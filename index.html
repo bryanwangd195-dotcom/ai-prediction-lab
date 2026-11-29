@@ -28,6 +28,7 @@ h1,h2,h3{color:var(--heading)}.slide h2{color:#F5F7FA}.deck-player:focus-visible
 .lab-heading{margin:18px 0 8px}.lab-heading h2{margin:0;font-size:1.45rem}.lab-heading p{margin:4px 0;color:var(--muted)}.data-dialog{width:min(680px,calc(100% - 28px));max-height:calc(100dvh - 28px);color:var(--ink);padding:18px}.data-dialog::backdrop{background:#10243A88}.data-dialog h2{margin:0 0 6px}.data-dialog textarea{display:block;width:100%;min-height:190px;resize:vertical;padding:9px;background:#F5F7FA;color:var(--ink);border:1px solid var(--violet);border-radius:8px;font:inherit;font-family:monospace}.data-dialog-actions{display:flex;justify-content:flex-end;gap:8px}.data-dialog .primary{background:#087F8C;color:white;border-color:#087F8C}.lab-feedback{color:#9A3412;font-weight:700}.data table td{white-space:nowrap}
 .stock-slide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}.stock-slide[hidden]{display:none}.stock-slide .slide-card h3{margin-bottom:8px}.stock-fields{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}.stock-fields caption{text-align:left;color:#CADBEA;margin-bottom:5px}.stock-fields td,.stock-fields th{padding:4px 5px;border-bottom:1px solid #64839F}.stock-fields th:last-child,.stock-fields td:last-child{text-align:right;white-space:nowrap}.stock-fields tbody tr:last-child{color:#FFE0A6}.stock-split{display:grid;grid-template-columns:32fr 7fr 13fr;margin:10px 0;border-radius:6px;overflow:hidden;gap:2px}.stock-split span{display:grid;place-items:center;min-height:35px;color:#10243A;font-weight:800}.stock-fit{background:#67D7E2}.stock-val{background:#FFE0A6}.stock-test{background:#DCE8F3}.stock-key{list-style:none;padding:0;margin:8px 0;display:grid;gap:5px}.stock-key i{display:inline-block;width:.8em;height:.8em;margin-right:.35em;border-radius:2px}.stock-slide .stock-note{font-size:.9rem;color:#CADBEA}
 @media(max-width:700px){.stock-slide{grid-template-columns:1fr}}
+.cabbage-slide{margin-top:10px}.cabbage-slide[hidden]{display:none}.cabbage-theme{background-color:#102D27;background-image:radial-gradient(#7CDBA810 .65px,transparent .85px)}.cabbage-theme .slide-kicker,.cabbage-theme .deck-progress{color:#80E4AE}.cabbage-theme .deck-progress progress{accent-color:#80E4AE}.cabbage-slide .slide-card{background:#12372E;border-color:#4D9272}.cabbage-slide h3,.cabbage-slide a{color:#80E4AE}.cabbage-table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}.cabbage-table :is(td,th){padding:6px 8px;border-bottom:1px solid #3C6858}.cabbage-table thead{background:#0F2A24;color:#E4F5EB}.cabbage-table tbody th{color:#80E4AE}.cabbage-table td:nth-child(3){color:#B9F3D1}.cabbage-table tbody tr:last-child{background:#27382A}.cabbage-table tbody tr:last-child :is(th,td:nth-child(3)){color:#FFE0A6}.cabbage-slide .cabbage-note{margin-top:7px;font-size:.91rem;color:#D0E9DC}@media(max-width:560px){.cabbage-table :is(td,th){padding:4px 4px;overflow-wrap:anywhere}.cabbage-table{font-size:.84rem}}
 </style>
 </head>
 <body><div class="shell">
@@ -39,7 +40,7 @@ h1,h2,h3{color:var(--heading)}.slide h2{color:#F5F7FA}.deck-player:focus-visible
 <details class="panel deck" id="deck" open>
 <summary><span class="when-open">收合導讀投影片</span><span class="when-closed">展開導讀投影片</span></summary>
 <section class="deck-player" id="deckPlayer" aria-label="黑板投影片播放器" tabindex="-1">
-<div class="deck-nav"><span class="deck-progress"><span id="slideCount" role="status">Slide 1 / 11</span><progress id="slideProgress" aria-label="導讀進度" max="11" value="1"></progress></span><div>
+<div class="deck-nav"><span class="deck-progress"><span id="slideCount" role="status">Slide 1 / 12</span><progress id="slideProgress" aria-label="導讀進度" max="12" value="1"></progress></span><div>
 <button id="slidePrev" type="button">◀ 上一頁</button><button id="slideNext" type="button">下一頁 ▶</button><button id="slideFullscreen" type="button">⛶ 投影片全螢幕</button>
 </div></div>
 <article class="slide" aria-labelledby="slideTitle"><p class="slide-kicker" id="slideKicker"></p><h2 id="slideTitle"></h2><p class="slide-lead" id="slideLead"></p><figure class="slide-figure" id="slideFigure"></figure><div class="slide-items" id="slideItems"></div>
@@ -65,6 +66,19 @@ h1,h2,h3{color:var(--heading)}.slide h2{color:#F5F7FA}.deck-player:focus-visible
 <li><i class="stock-test" aria-hidden="true"></i><strong>測試</strong>　第 40–52 筆，比較兩種模型的 RMSE</li>
 </ul>
 <p class="stock-note">迴歸選定設定後，會用前 39 筆重新擬合。最後 13 筆只拿來評分。</p>
+</section></div>
+<div class="cabbage-slide" id="cabbageSlide" hidden><section class="slide-card">
+<h3>輸入特徵（X）與預測目標（Y）</h3>
+<table class="cabbage-table" aria-label="台北一市高麗菜批發價的欄位與示例">
+<thead><tr><th scope="col">角色</th><th scope="col">欄位</th><th scope="col">示例值</th><th scope="col">為什麼放進模型？</th></tr></thead>
+<tbody>
+<tr><th scope="row">X₁</th><td>當日平均菜價</td><td>23.00 元／公斤</td><td>價格慣性：先用今天的行情當線索。</td></tr>
+<tr><th scope="row">X₂</th><td>當日交易量</td><td>90.72 公噸</td><td>供需：到貨增加時，價格可能承壓。</td></tr>
+<tr><th scope="row">X₃</th><td>近 3 個交易日平均菜價</td><td>27.80 元／公斤</td><td>短期趨勢：平滑單日波動，保留近期價格變化。</td></tr>
+<tr><th scope="row">X₄</th><td>月份</td><td>11 月</td><td>季節：讓模型比較不同月份的供需與價格型態。</td></tr>
+<tr><th scope="row">Y</th><td>下一交易日平均菜價</td><td>22.70 元／公斤</td><td>目標：下一個開市日的實際批發均價。</td></tr>
+</tbody></table>
+<p class="cabbage-note">月份是季節的線索。要檢驗颱風或降雨的影響，可以另加入預測當時可取得的氣象資料。以上數值取自講座提供的欄位示例。<a href="https://data.moa.gov.tw/open_detail.aspx?id=037" target="_blank" rel="noopener noreferrer">農業部農產品交易行情</a></p>
 </section></div>
 <p class="slide-ref" id="slideRef"></p><button class="slide-action" id="slideAction" type="button" hidden></button> <button id="copyStockCsv" type="button" hidden>複製 52 筆台股 CSV</button> <span id="stockCopyStatus" role="status"></span></article>
 </section></details>
@@ -299,12 +313,20 @@ const slides = [
     action:{key:'housing',collapse:true,label:'🚀 收合投影片，進入全版互動黑板實驗室'}
   },
   {
-    kicker:'加碼實戰 · 台股大盤週線',
-    title:'我們餵給 AI 哪四個因子？',
-    lead:'用 52 筆週資料，從本週已知的資訊估算下一週收盤價。',
+    kicker:'真實數據實戰（一） · 金融多因子時間序列預測',
+    title:'台股大盤週線預測：我們餵給 AI 什麼真實資料？',
+    lead:'透過 Python 串接 Yahoo Finance 歷史金融資料庫，自動擷取並整理過去一年（52 週）台灣加權指數真實收盤紀錄。',
     cards:[],
     ref:'資料使用講座提供的週線表格。依資料說明，以週五為週期標籤，收盤取該週最後可用行情、成交量按週加總。跨市場欄位須對齊當時已公布的資料。雙書對照：《StatQuest》第 4、12 章｜《現代 AI 全景聖經》§§5.1.1、8.1.2',
     action:{csv:true,collapse:true,label:'載入台股資料，進入互動實驗室'}
+  },
+  {
+    kicker:'真實數據實戰（二） · 農業供需法則與氣候非線性衝擊',
+    title:'台北高麗菜批發價預測：供需法則與季節波動實測',
+    lead:'透過 Python 串接農業部開放資料 API（免金鑰），擷取過去一年台北第一果菜市場（約 300 個交易日）真實拍賣行情。',
+    cards:[],
+    theme:'cabbage',
+    ref:'實測時依日期由舊到新排序，略過休市日，用末段未參與訓練的行情比較迴歸與神經網路的 RMSE。'
   }
 ];
 const slideFigures={
@@ -1046,6 +1068,8 @@ function renderSlide(){
   put('slideAction',slide.action?.label||'');
   $('copyStockCsv').hidden=!slide.action?.csv;
   $('stockSlide').hidden=!slide.action?.csv;
+  $('cabbageSlide').hidden=slide.theme!=='cabbage';
+  $('deckPlayer').classList.toggle('cabbage-theme',slide.theme==='cabbage');
   put('stockCopyStatus','');
   const cards=slide.cards.map(([title,description])=>{
     const card=document.createElement('section');
